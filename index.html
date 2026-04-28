@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умный Старт — Репетиторский центр №1 в Новосибирске</title>
+
+    <!-- Подключение шрифтов и иконок -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ПЕРЕМЕННЫЕ И ОБНУЛЕНИЕ */
+        :root {
+            --primary: #28a745;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1e7e34;
+            --secondary: #ffc107;
+            --dark: #2c3e50;
+            --dark-light: #34495e;
+            --text: #546e7a;
+            --text-muted: #90a4ae;
+            --bg-light: #f4f7f9;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background:
+                radial-gradient(circle at 10% 20%, #e8f5e9 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, #d4edda 0%, transparent 40%),
+                #f4f7f9;
+            overflow-x: hidden;
+        }
+
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ШАПКА САЙТА (HEADER) */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            height: 85px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav a:hover::after,
+        .nav a.active::after {
+            width: 100%;
+        }
+
+        .nav a.active {
+            color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 30px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* ГЕРОЙ-СЕКЦИЯ (HERO) */
+        .hero {
+            padding: 180px 0 100px;
+            background: radial-gradient(circle at top right, #e8f5e9 0%, #ffffff 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 6vw, 56px);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* СТРАНИЦЫ И СЕКЦИИ */
+        .page-section {
+            display: none;
+            padding: 100px 0;
+            min-height: 80vh;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        /* ФИЛЬТРЫ И КАРТОЧКИ РЕПЕТИТОРОВ */
+        .filter-bar {
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid #eee;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+        }
+
+        .tutor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tutor-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            position: relative;
+        }
+
+        .tutor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tutor-image-wrapper {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .tutor-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .tutor-card:hover .tutor-image {
+            transform: scale(1.05);
+        }
+
+        .tutor-price-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .tutor-info {
+            padding: 25px;
+        }
+
+        .tutor-tag {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .tutor-name {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .tutor-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            overflow-y: auto;
+        }
+
+        .modal-sidebar {
+            background: #f8fafc;
+            padding: 40px;
+            text-align: center;
+            border-right: 1px solid #eee;
+        }
+
+        .modal-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .modal-main {
+            padding: 40px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+            background: #f1f3f5;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: #e9ecef;
+        }
+
+        /* ФОРМА ЗАПИСИ (CONTACT) */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #edf2f7;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        /* УВЕДОМЛЕНИЕ ОБ УСПЕХЕ */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-overlay.active {
+            display: flex;
+            animation: fadeIn 0.5s;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-sidebar {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav {
+                position: fixed;
+                top: 85px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 85px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 60px;
+                transition: 0.4s;
+                gap: 40px;
+            }
+
+            .nav.open {
+                left: 0;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Навигация -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-graduation-cap"></i> <span>Умный</span>Старт
+            </a>
+
+            <nav class="nav" id="main-nav">
+                <a href="#" onclick="navigate('home')" id="nav-home" class="active">Главная</a>
+                <a href="#" onclick="navigate('tutors')" id="nav-tutors">Найти репетитора</a>
+                <a href="#" onclick="navigate('about')" id="nav-about">О центре</a>
+                <a href="#" onclick="openReviewModal()" id="nav-contact">Оставить отзыв</a>
+            </nav>
+
+            <div class="header-actions">
+                <button onclick="showPage('contact')" class="btn">
+                    <i class="fas fa-calendar-check"></i> Урок в подарок
+                </button>
+            </div>
+
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <main id="page-home" class="page-section active">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Ваш путь к высоким баллам начинается здесь</h1>
+                    <p>Персонализированное обучение с лучшими репетиторами Новосибирска. Средний балл наших учеников —
+                        92.4</p>
+                    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn" onclick="showPage('tutors')">Выбрать наставника</button>
+                        <button class="btn"
+                            style="background: white; color: var(--dark); border: 1px solid #ddd; box-shadow: none;"
+                            onclick="showPage('about')">Узнать больше</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Статистика -->
+        <section style="padding: 80px 0;">
+            <div class="container">
+                <div class="tutor-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div style="text-align: center;">
+                        <h2 style="font-size: 48px; color: var(--primary);">4+</h2>
+                        <p>лет опыта</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h2 style="font-size: 48px; color: var(--primary);">20</h2>
+                        <p>экспертов</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h2 style="font-size: 48px; color: var(--primary);">5100</h2>
+                        <p>выпускников</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h2 style="font-size: 48px; color: var(--primary);">95%</h2>
+                        <p>поступили в ВУЗ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section style="padding: 100px 0; background: white;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Отзывы</span>
+                    <h2 class="section-title">Что говорят ученики</h2>
+                </div>
+
+                <div class="tutor-card" style="padding: 25px;">
+                    <p>"Сдал ЕГЭ по математике на 92 балла! Объясняют намного лучше, чем в школе."</p>
+                    <strong>— Артём, 11 класс</strong>
+                    <div style="margin-top:10px;color:#ffc107;">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+
+                <div class="tutor-card" style="padding: 25px;">
+                    <p>"Очень понравился преподаватель по английскому. Стало легко говорить."</p>
+                    <strong>— Алина, 10 класс</strong>
+                    <div style="margin-top:10px;color:#ffc107;">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+
+                <div class="tutor-card" style="padding: 25px;">
+                    <p>"Поднял русский с 60 до 87 баллов за 4 месяца."</p>
+                    <strong>— Максим, выпускник</strong>
+                    <div style="margin-top:10px;color:#ffc107;">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section style="padding: 100px 0;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Преимущества</span>
+                    <h2 class="section-title">Почему выбирают нас</h2>
+                </div>
+
+                <div class="tutor-grid">
+                    <div class="tutor-card" style="padding: 30px; text-align: center;">
+                        <i class="fas fa-user-graduate"
+                            style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+                        <h3>Индивидуальный подход</h3>
+                        <p>Программа подстраивается под каждого ученика.</p>
+                    </div>
+
+                    <div class="tutor-card" style="padding: 30px; text-align: center;">
+                        <i class="fas fa-chart-line"
+                            style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+                        <h3>Рост результатов</h3>
+                        <p>Средний результат наших учеников — 90+ баллов.</p>
+                    </div>
+
+                    <div class="tutor-card" style="padding: 30px; text-align: center;">
+                        <i class="fas fa-clock"
+                            style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+                        <h3>Поддержка 24/7</h3>
+                        <p>Всегда на связи с учеником и родителями.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section style="padding: 120px 0; background: linear-gradient(135deg, #f4f7f9, #ffffff);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Процесс</span>
+                    <h2 class="section-title">Как проходит обучение</h2>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; position: relative;">
+
+                    
+                    <div class="tutor-card" style="padding: 30px; text-align: center; position: relative;">
+                        <div
+                            style="width: 60px; height: 60px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; margin: 0 auto 20px;">
+                            1
+                        </div>
+                        <h3 style="margin-bottom: 10px;">Диагностика</h3>
+                        <p style="font-size: 14px;">Определяем текущий уровень знаний и слабые места ученика.</p>
+                    </div>
+
+                 
+                    <div class="tutor-card" style="padding: 30px; text-align: center;">
+                        <div
+                            style="width: 60px; height: 60px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; margin: 0 auto 20px;">
+                            2
+                        </div>
+                        <h3 style="margin-bottom: 10px;">План обучения</h3>
+                        <p style="font-size: 14px;">Создаём персональную программу под цели и сроки.</p>
+                    </div>
+
+                    
+                    <div class="tutor-card" style="padding: 30px; text-align: center;">
+                        <div
+                            style="width: 60px; height: 60px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; margin: 0 auto 20px;">
+                            3
+                        </div>
+                        <h3 style="margin-bottom: 10px;">Занятия</h3>
+                        <p style="font-size: 14px;">Регулярные уроки с практикой и домашними заданиями.</p>
+                    </div>
+
+                    
+                    <div class="tutor-card" style="padding: 30px; text-align: center;">
+                        <div
+                            style="width: 60px; height: 60px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; margin: 0 auto 20px;">
+                            4
+                        </div>
+                        <h3 style="margin-bottom: 10px;">Результат</h3>
+                        <p style="font-size: 14px;">Уверенная сдача экзамена на высокий балл.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- КАТАЛОГ РЕПЕТИТОРОВ -->
+    <section id="page-tutors" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Наша гордость</span>
+                <h2 class="section-title">Наши преподаватели</h2>
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterTutors('Все', this)">Все предметы</button>
+                    <button class="filter-btn" onclick="filterTutors('Математика', this)">Математика</button>
+                    <button class="filter-btn" onclick="filterTutors('Русский', this)">Русский язык</button>
+                    <button class="filter-btn" onclick="filterTutors('Английский язык', this)">Английский</button>
+                    <button class="filter-btn" onclick="filterTutors('Биология', this)">Биология</button>
+                    <button class="filter-btn" onclick="filterTutors('Физика', this)">Физика</button>
+                    <button class="filter-btn" onclick="filterTutors('Химия', this)">Химия</button>
+                    <button class="filter-btn" onclick="filterTutors('Обществознание', this)">Обществознание</button>
+                    <button class="filter-btn" onclick="filterTutors('Анатомия', this)">Анатомия</button>
+                </div>
+            </div>
+
+            <div class="tutor-grid" id="tutor-container">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- О ЦЕНТРЕ -->
+    <section id="page-about" class="page-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <img src="images/photo-1522202176988-66273c2fd55f.avif"
+                        style="width: 100%; border-radius: 30px; box-shadow: var(--shadow-md);" alt="Центр">
+                </div>
+                <div>
+                    <span class="section-badge">О нас</span>
+                    <h2 class="section-title" style="text-align: left;">Миссия «Умного Старта»</h2>
+                    <p style="font-size: 18px; margin-bottom: 25px;">Мы не просто готовим к тестам. Мы учим думать,
+                        анализировать и верить в свои силы. Наши методики основаны на глубоком понимании психологии
+                        обучения.</p>
+
+                    <ul style="list-style: none; display: grid; gap: 20px;">
+                        <li style="display: flex; gap: 15px; align-items: center;">
+                            <i class="fas fa-check-circle" style="color: var(--primary); font-size: 24px;"></i>
+                            <span>Индивидуальные программы под уровень каждого ребенка</span>
+                        </li>
+                        <li style="display: flex; gap: 15px; align-items: center;">
+                            <i class="fas fa-check-circle" style="color: var(--primary); font-size: 24px;"></i>
+                            <span>Ежемесячные пробные экзамены с полным разбором</span>
+                        </li>
+                        <li style="display: flex; gap: 15px; align-items: center;">
+                            <i class="fas fa-check-circle" style="color: var(--primary); font-size: 24px;"></i>
+                            <span>Поддержка куратора 24/7 в учебных чатах</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ И ЗАПИСЬ -->
+    <section id="page-contact" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Свяжитесь с нами</span>
+                <h2 class="section-title">Запишитесь на бесплатный урок</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <form id="booking-form" onsubmit="handleFinalSubmit(event)">
+                        <div class="form-group">
+                            <label>ФИО ученика</label>
+                            <input type="text" class="form-control" id="form-name" required placeholder="Иван Иванов">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ваш Email (для уведомления)</label>
+                            <input type="email" class="form-control" id="form-email" required
+                                placeholder="mail@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Контактный телефон</label>
+                            <input type="tel" class="form-control" id="form-phone" required
+                                placeholder="+7 (___) ___-__-__">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Предмет для изучения</label>
+                            <select class="form-control" id="form-subject">
+                                <option>Математика (Профиль)</option>
+                                <option>Математика (База)</option>
+                                <option>Русский язык</option>
+                                <option>Английский язык</option>
+                                <option>Биология</option>
+                                <option>Химия</option>
+                                <option>Физика</option>
+                                <option>Обществознание</option>
+                                <option>Анатомия</option>
+                            </select>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Комментарий</label>
+                            <textarea class="form-control" id="form-msg" rows="3"
+                                placeholder="Расскажите о своих целях..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Отправить заявку
+                        </button>
+                    </form>
+                </div>
+
+                <div style="padding-top: 20px;">
+                    <div style="margin-bottom: 40px;">
+                        <h3 style="margin-bottom: 15px;">Наш офис в Новосибирске</h3>
+                        <p><i class="fas fa-map-pin" style="color: var(--primary); width: 25px;"></i> Красный проспект,
+                            22 (Бизнес-центр)</p>
+                        <p><i class="fas fa-phone" style="color: var(--primary); width: 25px;"></i> +7 (383) 321-44-88
+                        </p>
+                        <p><i class="fas fa-envelope" style="color: var(--primary); width: 25px;"></i>
+                            hello@smartstart.ru</p>
+                    </div>
+
+                    <div style="background: #eef2f7; padding: 30px; border-radius: 20px;">
+                        <h4 style="margin-bottom: 10px;">График работы:</h4>
+                        <p>Пн–Сб: 10:00 – 20:00</p>
+                        <p>Вс: Выходной</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОДРОБНОСТЕЙ -->
+    <div id="tutor-modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></span>
+            <div class="modal-body" id="modal-container">
+                <!-- Динамическое содержание -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН УСПЕШНОЙ ОТПРАВКИ -->
+    <div id="success-screen" class="success-overlay">
+        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+        <h1 id="success-title">Заявка принята!</h1>
+        <p id="success-text" style="max-width: 500px; margin: 20px 0 40px; font-size: 18px;"></p>
+        <button class="btn" onclick="closeSuccess()">Вернуться на главную</button>
+    </div>
+
+    <!-- Подвал -->
+    <footer style="background: var(--dark); color: white; padding: 60px 0 30px;">
+        <div class="container">
+            <div class="tutor-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px;">Умный Старт</h3>
+                    <p style="color: #cbd5e0;">Центр подготовки к ЕГЭ №1 в Сибири по количеству 5-балльников.</p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Разделы</h4>
+                    <p><a href="#" onclick="showPage('tutors')"
+                            style="color: #cbd5e0; text-decoration: none;">Каталог</a></p>
+                    <p><a href="#" onclick="showPage('about')" style="color: #cbd5e0; text-decoration: none;">О
+                            методике</a></p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Соцсети</h4>
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+    <a href="https://vk.com/club237534079" target="_blank">
+        <i class="fab fa-vk" style="font-size: 24px;"></i>
+    </a>
+</div>
+
+<p style="color: #cbd5e0; display: flex; align-items: center; gap: 8px;">
+    <i class="fas fa-phone"></i>
+    +7 (383) 321-44-88
+</p>
+
+<p style="color: #cbd5e0; display: flex; align-items: center; gap: 8px;">
+    <i class="fas fa-envelope"></i>
+    hello@smartstart.ru
+</p>
+                    </div>
+                </div>
+            </div>
+            <hr style="margin: 40px 0; border: none; border-top: 1px solid #4a5568;">
+            <p style="text-align: center; color: #718096; font-size: 14px;">&copy; 2026 АНО «Умный Старт». Все права
+                защищены.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        function openReviewModal() {
+            document.getElementById('review-modal').classList.add('active');
+        }
+
+        function closeReviewModal() {
+            document.getElementById('review-modal').classList.remove('active');
+        }
+
+        function saveReview() {
+            let name = document.getElementById('review-name').value.trim();
+            let text = document.getElementById('review-text').value.trim();
+            let rating = document.getElementById('review-rating').value;
+
+            if (!name || !text) {
+                alert("Заполните поля");
+                return;
+            }
+
+            let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+
+            reviews.unshift({
+                name,
+                text,
+                rating
+            });
+
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+
+            renderReviews();
+            closeReviewModal();
+
+            document.getElementById('review-name').value = '';
+            document.getElementById('review-text').value = '';
+        }
+
+        function renderReviews() {
+            let reviews = JSON.parse(localStorage.getItem('reviews')) || [
+                {
+                    name: "Артём",
+                    text: "Сдал ЕГЭ по математике на 92 балла!",
+                    rating: 5
+                },
+                {
+                    name: "Алина",
+                    text: "Очень понравился преподаватель.",
+                    rating: 5
+                }
+            ];
+
+            let container = document.getElementById('reviews-container');
+
+            container.innerHTML = '';
+
+            reviews.forEach(r => {
+                container.innerHTML += `
+            <div class="tutor-card" style="padding:25px;">
+                <p>"${r.text}"</p>
+                <strong>— ${r.name}</strong>
+                <div style="margin-top:10px;color:#ffc107;">
+                    ${'⭐'.repeat(r.rating)}
+                </div>
+            </div>
+        `;
+            });
+        }
+        // ДАННЫЕ РЕПЕТИТОРОВ
+        const tutors = [
+            {
+                id: 1,
+                name: "Александр Волков",
+                subject: "Математика",
+                price: 2400,
+                exp: "10 лет",
+                rating: 4.9,
+                tag: "Эксперт ЕГЭ",
+                img: "images/alexander.avif",
+                bio: "Старший преподаватель кафедры мат. анализа. Подготовил 15 стобалльников за последние 3 года. Автор уникальной методики решения параметров."
+            },
+            {
+                id: 2,
+                name: "Марина Соколова",
+                subject: "Русский язык",
+                price: 1900,
+                exp: "9 лет",
+                rating: 4.9,
+                tag: "Золотой фонд",
+                img: "images/marinasokolova.jpg",
+                bio: "Кандидат филологических наук. Знает все ловушки экспертов в сочинении. Делает скучные правила интересными историями."
+            },
+            {
+                id: 3,
+                name: "Сергей Николаевич",
+                subject: "Английский язык",
+                price: 2800,
+                exp: "5 лет",
+                rating: 5.0,
+                tag: "Native Speaker",
+                img: "images/sergeynikolaevich.jpg",
+                bio: "Носитель языка из Лондона. Специализация — подготовка к международным экзаменам и устная часть ЕГЭ (Speaking)."
+            },
+            {
+                id: 4,
+                name: "Елена Петрова",
+                subject: "Общество знание",
+                price: 2100,
+                exp: "8 лет",
+                rating: 4.8,
+                tag: "Врач-биолог",
+                img: "images/elenapetrova.avif",
+                bio: "Преподаватель медицинского университета. Учит понимать биологические процессы на молекулярном уровне."
+            },
+            {
+                id: 5,
+                name: "Игорь Морозов",
+                subject: "Математика",
+                price: 1800,
+                exp: "6 лет",
+                rating: 4.9,
+                tag: "Олимпиадник",
+                img: "images/igormorozov.jpg",
+                bio: "Победитель всероссийских олимпиад. Находит общий язык с подростками и объясняет сложные темы на мемах и простых примерах."
+            },
+            {
+                id: 6,
+                name: "Ольга Иванова",
+                subject: "Английский язык",
+                price: 2000,
+                exp: "8 лет",
+                rating: 4.9,
+                tag: "Top Rated",
+                img: "images/olgaivanova.jpg",
+                bio: "Мастер подготовки к ЕГЭ с нуля до 85+. Проходила стажировку в Оксфорде. Влюбляет в английский с первого занятия."
+            },
+            {
+                id: 7,
+                name: "Анна Кузнецова",
+                subject: "Русский язык",
+                price: 2100,
+                exp: "7 лет",
+                rating: 4.8,
+                tag: "Эксперт ЕГЭ",
+                img: "images/anna-kuznetsova.avif",
+                bio: "Эксперт по подготовке к сочинению ЕГЭ. Помогла более чем 300 ученикам преодолеть порог 85+ баллов. Учит структурировать мысли и писать сильные тексты."
+            },
+            {
+                id: 8,
+                name: "Дмитрий Орлов",
+                subject: "Физика",
+                price: 2500,
+                exp: "4 года",
+                tag: "Эксперт ЕГЭ",
+                rating: 4.9,
+                img: "images/dmitry-orlov.jpg",
+                bio: "Специалист по заданиям второй части профильной математики. Подготовил десятки учеников на 90+. Объясняет сложные темы через чёткие алгоритмы."
+            },
+            {
+                id: 9,
+                name: "София Лебедева",
+                subject: "История",
+                price: 2300,
+                exp: "7 лет",
+                rating: 5.0,
+                tag: "Speaking Expert",
+                img: "images/sofia-lebedeva.avif",
+                bio: "Специализируется на устной части ЕГЭ и разговорной практике. Помогает преодолеть языковой барьер и уверенно говорить на английском."
+            },
+            {
+                id: 10,
+                name: "Максим Егоров",
+                subject: "Обществознание",
+                price: 2000,
+                exp: "9 лет",
+                rating: 5.0,
+                tag: "ЕГЭ 90+",
+                img: "images/maxim-egorov.avif",
+                bio: "Преподаватель с медицинским образованием. Объясняет биологию через реальные процессы в организме. Ученики стабильно сдают на высокие баллы."
+            },
+            {
+                id: 11,
+                name: "Ирина Павлова",
+                subject: "Химия",
+                price: 2200,
+                exp: "5 лет",
+                rating: 5.0,
+                tag: "Химик-практик",
+                img: "images/irina-pavlova.avif",
+                bio: "Преподаватель химии с опытом работы в лаборатории. Учит понимать реакции, а не заучивать их. Подготовка к ЕГЭ с нуля до 80+."
+            },
+            {
+                id: 12,
+                name: "Артем Сидоров",
+                subject: "Физика",
+                price: 2400,
+                exp: "7 лет",
+                rating: 4.7,
+                tag: "Эксперт",
+                img: "images/artem-sidorov.avif",
+                bio: "Преподаватель физики с инженерным бэкграундом. Объясняет сложные законы через реальные примеры и задачи из жизни."
+            },
+            {
+                id: 13,
+                name: "Мария Белова",
+                subject: "Русский язык",
+                price: 2000,
+                exp: "9 лет",
+                rating: 4.9,
+                tag: "Сочинения",
+                img: "images/maria-belova.avif",
+                bio: "Специалист по сочинениям ЕГЭ. Помогает ученикам логично выстраивать аргументы и писать на максимальный балл."
+            },
+            {
+                id: 14,
+                name: "Никита Зайцев",
+                subject: "Математика",
+                price: 1700,
+                exp: "5 лет",
+                rating: 4.8,
+                tag: "База",
+                img: "images/nikita-zaitsev.avif",
+                bio: "Помогает закрыть пробелы в базовой математике. Идеально подходит для подготовки к базовому уровню ЕГЭ."
+            },
+            {
+                id: 15,
+                name: "Алина Морозова",
+                subject: "Английский язык",
+                price: 2400,
+                exp: "7 лет",
+                rating: 4.9,
+                tag: "IELTS",
+                img: "images/alina-morozova.jpg",
+                bio: "Готовит к IELTS и ЕГЭ. Проходила стажировку в Великобритании. Делает упор на разговорную практику."
+            },
+            {
+                id: 16,
+                name: "Павел Крылов",
+                subject: "Биология",
+                price: 2100,
+                exp: "5 лет",
+                rating: 4.8,
+                tag: "Профи",
+                img: "images/pavel-krylov.avif",
+                bio: "Глубоко объясняет биологические процессы. Учит видеть логику в заданиях экзамена."
+            },
+            {
+                id: 17,
+                name: "Юлия Громова",
+                subject: "Русский язык",
+                price: 1900,
+                exp: "8 лет",
+                rating: 5.0,
+                tag: "Топ рейтинг",
+                img: "images/yulia-gromova.jpg",
+                bio: "Работает с учениками любого уровня. Повышает результат даже за короткий срок."
+            },
+            {
+                id: 18,
+                name: "Сергей Николаев",
+                subject: "Анатомия",
+                price: 2600,
+                exp: "5 лет",
+                rating: 4.9,
+                tag: "Эксперт",
+                img: "images/sergey-nikolaev.jpg",
+                bio: "Один из самых опытных преподавателей центра. Подготовил десятки 90+ результатов."
+            },
+            {
+                id: 19,
+                name: "Олег Власов",
+                subject: "Физика",
+                price: 2300,
+                exp: "9 года",
+                rating: 5.0,
+                tag: "Практик",
+                img: "images/oleg-vlasov.avif",
+                bio: "Объясняет физику через реальные задачи. Учит не бояться сложных формул."
+            },
+            {
+                id: 20,
+                name: "Екатерина Соколова",
+                subject: "Химия",
+                price: 2100,
+                exp: "5 лет",
+                rating: 5.0,
+                tag: "ЕГЭ эксперт",
+                img: "images/ekaterina-sokolova.avif",
+                bio: "Эксперт по подготовке к ЕГЭ по химии. Помогает системно понять предмет."
+            }
+        ];
+
+
+
+        // ИНИЦИАЛИЗАЦИЯ
+        window.onload = () => {
+            renderTutors('Все');
+            initPhoneMask();
+        };
+
+
+        // ТЕЛЕФОННАЯ МАСКА 
+        function initPhoneMask() {
+            const phoneInput = document.getElementById('form-phone');
+            phoneInput.addEventListener('input', function (e) {
+                let x = e.target.value.replace(/\D/g, '');
+
+               
+                if (x.startsWith('8')) x = '7' + x.slice(1);
+                if (!x.startsWith('7') && x.length > 0) x = '7' + x;
+
+                // Лимит 11 цифр в номере телефона 
+                if (x.length > 11) x = x.slice(0, 11);
+
+                let val = "";
+                if (x.length > 0) val += "+7";
+                if (x.length > 1) val += " (" + x.substring(1, 4);
+                if (x.length > 4) val += ") " + x.substring(4, 7);
+                if (x.length > 7) val += "-" + x.substring(7, 9);
+                if (x.length > 9) val += "-" + x.substring(9, 11);
+
+                e.target.value = val;
+            });
+        }
+
+        // НАВИГАЦИЯ
+        function navigate(pageId) {
+            closeMenu();
+            showPage(pageId);
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+            const activeLink = document.getElementById('nav-' + pageId);
+            if (activeLink) activeLink.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            document.getElementById('main-nav').classList.toggle('open');
+        }
+
+        function closeMenu() {
+            document.getElementById('main-nav').classList.remove('open');
+        }
+
+        // ФИЛЬТРАЦИЯ И РЕНДЕРИНГ
+        function renderTutors(subject) {
+            const container = document.getElementById('tutor-container');
+            container.innerHTML = '';
+
+            const filtered = subject === 'Все' ? tutors : tutors.filter(t => t.subject === subject);
+
+            filtered.forEach(t => {
+                container.innerHTML += `
+                    <div class="tutor-card" onclick="openModal(${t.id})">
+                        <div class="tutor-image-wrapper">
+                            <img src="${t.img}" class="tutor-image" alt="${t.name}">
+                            <div class="tutor-price-badge">${t.price} ₽/ч</div>
+                        </div>
+                        <div class="tutor-info">
+                            <span class="tutor-tag">${t.tag}</span>
+                            <h3 class="tutor-name">${t.name}</h3>
+                            <div class="tutor-meta">
+                                <span><i class="fas fa-book"></i> ${t.subject}</span>
+                                <span><i class="fas fa-user-clock"></i> ${t.exp}</span>
+                            </div>
+                            <button class="btn" style="width: 100%; font-size: 13px;">Подробнее</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterTutors(subject, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTutors(subject);
+        }
+
+        // МОДАЛЬНОЕ ОКНО
+        function openModal(id) {
+            const t = tutors.find(item => item.id === id);
+            const container = document.getElementById('modal-container');
+
+            container.innerHTML = `
+                <div class="modal-sidebar">
+                    <img src="${t.img}" class="modal-photo" alt="${t.name}">
+                    <h3>${t.name}</h3>
+                    <p style="color: var(--primary); font-weight: 700;">${t.subject}</p>
+                    <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 15px;">
+                        <small>Стоимость занятия:</small>
+                        <h2 style="color: var(--dark);">${t.price} ₽</h2>
+                    </div>
+                </div>
+                <div class="modal-main">
+                    <h4>О преподавателе</h4>
+                    <p style="margin: 20px 0;">${t.bio}</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 12px;">
+                            <i class="fas fa-award" style="color: var(--secondary);"></i>
+                            <div style="font-size: 12px; margin-top: 5px;">Стаж</div>
+                            <strong>${t.exp}</strong>
+                        </div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 12px;">
+                            <i class="fas fa-star" style="color: var(--secondary);"></i>
+                            <div style="font-size: 12px; margin-top: 5px;">Рейтинг</div>
+                            <strong>${t.rating} / 5.0</strong>
+                        </div>
+                    </div>
+                    <button class="btn" style="width: 100%;" onclick="bookTutor('${t.name}', '${t.subject}')">Записаться к этому учителю</button>
+                </div>
+            `;
+            document.getElementById('tutor-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('tutor-modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function bookTutor(name, subject) {
+            closeModal();
+            showPage('contact');
+            document.getElementById('form-subject').value = subject.includes('Английский') ? 'Английский язык' : (subject === 'Математика' ? 'Математика (Профиль)' : subject);
+            document.getElementById('form-msg').value = `Хочу заниматься у преподавателя: ${name}`;
+        }
+
+        // ОБРАБОТКА ФОРМЫ И ИМИТАЦИЯ УВЕДОМЛЕНИЯ
+        function handleFinalSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const email = document.getElementById('form-email').value;
+            const subject = document.getElementById('form-subject').value;
+
+            
+            if (phone.length < 18) {
+                alert("Пожалуйста, введите полный номер телефона.");
+                return;
+            }
+
+            // Имитация задержки сервера
+            const btn = e.target.querySelector('button');
+            const originalBtnHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Обработка...';
+
+            setTimeout(() => {
+                
+                document.getElementById('success-text').innerHTML = `
+                    <strong>${name}</strong>, ваша запись на предмет <strong>${subject}</strong> успешно создана!<br><br>
+                    Уведомление с деталями занятия отправлено на <strong>${email}</strong>.<br>
+                    Мы также отправили SMS-подтверждение на номер <strong>${phone}</strong>.
+                `;
+                document.getElementById('success-screen').classList.add('active');
+
+                // Сброс формы
+                e.target.reset();
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+            }, 1500);
+        }
+
+        function closeSuccess() {
+            document.getElementById('success-screen').classList.remove('active');
+            showPage('home');
+        }
+    </script>
+</body>
+<div id="review-modal" class="modal" onclick="closeReviewModal()">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-width:600px;">
+        <span class="modal-close" onclick="closeReviewModal()">
+            <i class="fas fa-times"></i>
+        </span>
+
+        <div style="padding:40px;">
+            <h2 style="margin-bottom:20px;">Оставить отзыв</h2>
+
+            <input type="text" id="review-name" class="form-control" placeholder="Ваше имя">
+
+            <textarea id="review-text" class="form-control" rows="5" placeholder="Ваш отзыв"
+                style="margin-top:15px;"></textarea>
+
+            <select id="review-rating" class="form-control" style="margin-top:15px;">
+                <option value="5">5 ⭐</option>
+                <option value="4">4 ⭐</option>
+                <option value="3">3 ⭐</option>
+                <option value="2">2 ⭐</option>
+                <option value="1">1 ⭐</option>
+            </select>
+
+            <button class="btn" onclick="saveReview()" style="width:100%; margin-top:20px;">
+                Отправить отзыв
+            </button>
+        </div>
+    </div>
+</div>
+
+</html>

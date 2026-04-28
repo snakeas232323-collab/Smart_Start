@@ -1,0 +1,433 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #007bff; /* Яркий синий */
+    --accent-color: #00c853; /* Акцентный зеленый */
+    --text-color: #333;
+    --light-text-color: #777;
+    --background-color: #ffffff;
+    --secondary-background-color: #f8f9fa; /* Светло-серый */
+    --footer-background-color: #f1f3f5;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--background-color);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Кнопки */
+.btn-start, .btn-consult {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-start:hover, .btn-consult:hover {
+    background-color: #0056b3;
+}
+
+/* Заголовки разделов */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+}
+
+/* Шапка сайта */
+.header {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px;
+    
+    max-width: 150px;
+}
+
+.nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-toggle {
+    display: none; 
+}
+
+/* Главный экран (Hero) */
+.hero {
+    padding: 150px 0 100px; 
+    background-color: var(--secondary-background-color);
+}
+
+.hero-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #333;
+    line-height: 1.2;
+}
+
+.hero-text {
+    font-size: 1.25rem;
+    color: var(--light-text-color);
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: right;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Раздел услуг */
+.services {
+    padding: 100px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    
+    margin-bottom: 25px;
+}
+
+.service-icon img {
+    /* Стили для изображений-иконок */
+    max-width: 64px;
+    height: auto;
+}
+
+.service-card-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.service-card-text {
+    color: var(--light-text-color);
+}
+
+/* Раздел отзывов */
+.testimonials {
+    padding: 100px 0;
+    background-color: var(--secondary-background-color);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.testimonial-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+}
+
+.testimonial-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 5px solid #eee;
+}
+
+.testimonial-name {
+    margin-bottom: 5px;
+}
+
+.testimonial-role {
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.testimonial-rating {
+    color: #ffc107; 
+    font-size: 1.2rem;
+}
+
+/* Раздел проектов */
+.projects {
+    padding: 100px 0;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--card-shadow);
+    background-color: #fff;
+}
+
+.project-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.project-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+/* Футер */
+.footer {
+    padding: 70px 0 30px;
+    background-color: var(--footer-background-color);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo img {
+    height: 40px;
+   
+    max-width: 150px;
+    margin-bottom: 15px;
+}
+
+.footer-tagline {
+    color: var(--light-text-color);
+    font-size: 0.9rem;
+}
+
+.footer-column-title {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.footer-links a {
+    display: block;
+    color: var(--light-text-color);
+    margin-bottom: 10px;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+.footer-contact p {
+    color: var(--light-text-color);
+    margin-bottom: 10px;
+}
+
+.footer-contact i {
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.footer-social a {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.footer-social a:hover {
+    color: #0056b3;
+}
+
+.footer-copy {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #999;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-inner {
+        position: relative;
+    }
+    .nav {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    .nav-link {
+        margin-bottom: 15px;
+    }
+    .nav-active {
+        display: flex; 
+    }
+    .nav-toggle {
+        display: block;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+    .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: var(--text-color);
+        transition: 0.3s;
+    }
+    /* Анимация кнопки меню */
+    .toggle .bar:nth-child(2) { opacity: 0; }
+    .toggle .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .toggle .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .hero-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-image {
+        order: -1; 
+        max-width: 80%;
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+
+button:hover,
+.btn:hover,
+.filter-btn:hover {
+    cursor: pointer;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://www.transparenttextures.com/patterns/cubes.png");
+    opacity: 0.03;
+    pointer-events: none;
+}
